@@ -1,0 +1,6 @@
+add_executable(gallery main.c)
+target_link_libraries(gallery PRIVATE amoled_board amoled_sd)
+pico_enable_stdio_usb(gallery 1)
+pico_enable_stdio_uart(gallery 0)
+pico_add_extra_outputs(gallery)
+target_compile_options(gallery PRIVATE -Wall -Wextra -Wno-unused-parameter)

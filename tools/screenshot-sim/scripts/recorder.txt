@@ -1,0 +1,11 @@
+2000 tone 220
+2000 touch 184 196
+2100 up
+9300 shot out/recorder.ppm
+9500 touch 184 196
+9600 up
+9700 tone 0
+11000 touch 298 39
+11100 up
+12000 shot out/recorder-list.ppm
+12100 exit

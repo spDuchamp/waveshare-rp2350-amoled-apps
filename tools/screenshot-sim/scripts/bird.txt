@@ -1,0 +1,4 @@
+2000 touch 184 200
+2050 up
+14300 shot out/bird.ppm
+14400 exit

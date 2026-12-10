@@ -1,0 +1,4 @@
+2500 touch 184 220
+2600 up
+3500 shot out/gallery.ppm
+3600 exit

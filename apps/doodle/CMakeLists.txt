@@ -1,0 +1,6 @@
+add_executable(doodle main.c)
+target_link_libraries(doodle PRIVATE amoled_board amoled_sd)
+pico_enable_stdio_usb(doodle 1)
+pico_enable_stdio_uart(doodle 0)
+pico_add_extra_outputs(doodle)
+target_compile_options(doodle PRIVATE -Wall -Wextra -Wno-unused-parameter)

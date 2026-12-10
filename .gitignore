@@ -1,0 +1,10 @@
+build/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.dis
+*.map
+.vscode/
+.DS_Store
+Thumbs.db

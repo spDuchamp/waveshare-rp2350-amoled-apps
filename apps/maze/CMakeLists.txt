@@ -1,0 +1,6 @@
+add_executable(maze main.c)
+target_link_libraries(maze PRIVATE amoled_board amoled_sd pico_rand)
+pico_enable_stdio_usb(maze 1)
+pico_enable_stdio_uart(maze 0)
+pico_add_extra_outputs(maze)
+target_compile_options(maze PRIVATE -Wall -Wextra -Wno-unused-parameter)

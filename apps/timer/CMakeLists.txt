@@ -1,0 +1,6 @@
+add_executable(timer main.c)
+target_link_libraries(timer PRIVATE amoled_board amoled_sd amoled_audio)
+pico_enable_stdio_usb(timer 1)
+pico_enable_stdio_uart(timer 0)
+pico_add_extra_outputs(timer)
+target_compile_options(timer PRIVATE -Wall -Wextra -Wno-unused-parameter)

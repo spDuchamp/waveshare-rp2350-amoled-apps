@@ -1,0 +1,10 @@
+1500 shot out/launcher-home.ppm
+2000 touch 320 30
+3000 up
+3500 shot out/launcher-power.ppm
+4000 touch 184 30
+4100 up
+5000 touch 60 30
+6000 up
+6500 shot out/launcher-clock.ppm
+6600 exit

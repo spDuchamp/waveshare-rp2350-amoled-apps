@@ -1,0 +1,6 @@
+add_executable(dice main.c)
+target_link_libraries(dice PRIVATE amoled_board amoled_sd amoled_audio pico_rand m)
+pico_enable_stdio_usb(dice 1)
+pico_enable_stdio_uart(dice 0)
+pico_add_extra_outputs(dice)
+target_compile_options(dice PRIVATE -Wall -Wextra -Wno-unused-parameter)

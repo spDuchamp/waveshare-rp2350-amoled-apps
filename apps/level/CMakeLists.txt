@@ -1,0 +1,6 @@
+add_executable(level main.c)
+target_link_libraries(level PRIVATE amoled_board amoled_sd)
+pico_enable_stdio_usb(level 1)
+pico_enable_stdio_uart(level 0)
+pico_add_extra_outputs(level)
+target_compile_options(level PRIVATE -Wall -Wextra -Wno-unused-parameter -Wno-double-promotion)

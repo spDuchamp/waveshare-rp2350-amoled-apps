@@ -1,0 +1,4 @@
+1500 touch 184 200
+1600 up
+5000 shot out/dice.ppm
+5100 exit

@@ -1,0 +1,31 @@
+; QSPI write-only transmitter for the AMOLED panel.
+; Based on Waveshare's qspi.pio (Apache-2.0). Shifts out 4 bits per clock,
+; MSB first; side-set drives SCLK. Single-wire command bytes are sent by
+; expanding each bit onto D0 in software (see amoled.c).
+.pio_version 0
+.program qspi_4wire
+.side_set 1 opt
+.wrap_target
+    out pins, 4        side 0
+    nop                side 1
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+#include "hardware/gpio.h"
+
+static inline void qspi_4wire_program_init(PIO pio, uint sm, uint offset, uint pin_sclk, uint pin_d0, float clkdiv) {
+    pio_sm_config c = qspi_4wire_program_get_default_config(offset);
+    pio_gpio_init(pio, pin_sclk);
+    for (uint i = 0; i < 4; i++) pio_gpio_init(pio, pin_d0 + i);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_sclk, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_d0, 4, true);
+    sm_config_set_sideset_pins(&c, pin_sclk);
+    sm_config_set_out_pins(&c, pin_d0, 4);
+    sm_config_set_out_shift(&c, false, true, 8);   // MSB first, autopull every byte
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_TX);
+    sm_config_set_clkdiv(&c, clkdiv);
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}

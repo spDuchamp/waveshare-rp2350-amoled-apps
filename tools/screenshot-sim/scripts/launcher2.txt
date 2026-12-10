@@ -1,0 +1,12 @@
+1500 touch 184 400
+1520 touch 184 380
+1540 touch 184 350
+1560 touch 184 320
+1580 touch 184 290
+1600 touch 184 260
+1620 touch 184 230
+1640 touch 184 200
+1660 touch 184 180
+1700 up
+3000 shot out/launcher-scrolled.ppm
+3100 exit

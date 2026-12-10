@@ -1,0 +1,6 @@
+add_executable(alarm main.c)
+target_link_libraries(alarm PRIVATE amoled_board amoled_sd amoled_audio)
+pico_enable_stdio_usb(alarm 1)
+pico_enable_stdio_uart(alarm 0)
+pico_add_extra_outputs(alarm)
+target_compile_options(alarm PRIVATE -Wall -Wextra -Wno-unused-parameter)

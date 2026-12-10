@@ -1,0 +1,6 @@
+add_executable(snake main.c)
+target_link_libraries(snake PRIVATE amoled_board amoled_sd pico_rand)
+pico_enable_stdio_usb(snake 1)
+pico_enable_stdio_uart(snake 0)
+pico_add_extra_outputs(snake)
+target_compile_options(snake PRIVATE -Wall -Wextra -Wno-unused-parameter)

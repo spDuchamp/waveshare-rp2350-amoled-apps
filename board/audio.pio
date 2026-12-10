@@ -1,0 +1,58 @@
+; ES8311 audio interface, based on Waveshare's audio_pio.pio (MIT-style licence).
+; The codec is the I2S master: it makes BCLK (GPIO24) and LRCK (GPIO23) from
+; the MCLK we generate on GPIO22. One 32-bit word = one stereo frame
+; (left in the top 16 bits).
+.pio_version 0
+
+.program audio_mclk
+; 5 cycles per period; the clock divider sets the frequency.
+.wrap_target
+    set pins, 1
+    nop
+    set pins, 0
+    nop
+.wrap
+
+.program audio_out
+    pull
+    wait 1 gpio 23
+start:
+    pull
+    wait 0 gpio 23
+    wait 1 gpio 24
+    set x, 15
+left_loop:
+    wait 0 gpio 24
+    out pins, 1
+    wait 1 gpio 24
+    jmp x-- left_loop
+    wait 1 gpio 23
+    wait 1 gpio 24
+    set x, 15
+right_loop:
+    wait 0 gpio 24
+    out pins, 1
+    wait 1 gpio 24
+    jmp x-- right_loop
+    jmp start
+
+.program audio_in
+    wait 1 gpio 23
+start:
+    wait 0 gpio 23
+    wait 1 gpio 24
+    set x, 15
+left_loop:
+    wait 0 gpio 24
+    wait 1 gpio 24
+    in pins, 1
+    jmp x-- left_loop
+    wait 1 gpio 23
+    wait 1 gpio 24
+    set x, 15
+right_loop:
+    wait 0 gpio 24
+    wait 1 gpio 24
+    in pins, 1
+    jmp x-- right_loop
+    jmp start

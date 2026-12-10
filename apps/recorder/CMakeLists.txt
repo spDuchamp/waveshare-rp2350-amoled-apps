@@ -1,0 +1,6 @@
+add_executable(recorder main.c)
+target_link_libraries(recorder PRIVATE amoled_board amoled_sd amoled_audio m)
+pico_enable_stdio_usb(recorder 1)
+pico_enable_stdio_uart(recorder 0)
+pico_add_extra_outputs(recorder)
+target_compile_options(recorder PRIVATE -Wall -Wextra -Wno-unused-parameter)

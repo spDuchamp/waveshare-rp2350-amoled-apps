@@ -1,0 +1,4 @@
+1500 touch 184 250
+1600 up
+34000 shot out/snake.ppm
+34100 exit

@@ -1,0 +1,6 @@
+add_executable(metronome main.c)
+target_link_libraries(metronome PRIVATE amoled_board amoled_sd amoled_audio m)
+pico_enable_stdio_usb(metronome 1)
+pico_enable_stdio_uart(metronome 0)
+pico_add_extra_outputs(metronome)
+target_compile_options(metronome PRIVATE -Wall -Wextra -Wno-unused-parameter)

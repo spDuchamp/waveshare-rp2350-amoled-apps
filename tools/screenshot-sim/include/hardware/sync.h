@@ -1,0 +1,7 @@
+#pragma once
+#include <stdint.h>
+static inline uint32_t save_and_disable_interrupts(void) { return 0; }
+static inline void restore_interrupts(uint32_t s) { (void)s; }
+static inline void __wfi(void) {}
+static inline void __wfe(void) {}
+static inline void __sev(void) {}

@@ -1,0 +1,6 @@
+add_executable(stopwatch main.c)
+target_link_libraries(stopwatch PRIVATE amoled_board)
+pico_enable_stdio_usb(stopwatch 1)
+pico_enable_stdio_uart(stopwatch 0)
+pico_add_extra_outputs(stopwatch)
+target_compile_options(stopwatch PRIVATE -Wall -Wextra -Wno-unused-parameter)

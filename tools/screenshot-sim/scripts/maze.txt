@@ -1,0 +1,5 @@
+0 accel 0 0 1
+1300 accel 0.12 0.10 0.99
+2600 accel 0 0 1
+4000 shot out/maze.ppm
+4100 exit

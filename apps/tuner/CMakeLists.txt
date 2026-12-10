@@ -1,0 +1,6 @@
+add_executable(tuner main.c)
+target_link_libraries(tuner PRIVATE amoled_board amoled_audio m)
+pico_enable_stdio_usb(tuner 1)
+pico_enable_stdio_uart(tuner 0)
+pico_add_extra_outputs(tuner)
+target_compile_options(tuner PRIVATE -Wall -Wextra -Wno-unused-parameter)

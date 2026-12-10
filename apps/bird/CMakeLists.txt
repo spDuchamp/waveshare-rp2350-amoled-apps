@@ -1,0 +1,6 @@
+add_executable(bird main.c)
+target_link_libraries(bird PRIVATE amoled_board amoled_sd amoled_audio pico_rand)
+pico_enable_stdio_usb(bird 1)
+pico_enable_stdio_uart(bird 0)
+pico_add_extra_outputs(bird)
+target_compile_options(bird PRIVATE -Wall -Wextra -Wno-unused-parameter)

@@ -1,0 +1,11 @@
+500 touch 270 220
+600 up
+# run, take laps
+21000 touch 90 220
+21100 up
+41200 touch 90 220
+41300 up
+61400 touch 90 220
+61500 up
+83450 shot out/stopwatch.ppm
+83500 exit

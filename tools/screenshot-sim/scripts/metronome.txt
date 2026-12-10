@@ -1,0 +1,4 @@
+2000 touch 184 396
+2100 up
+4200 shot out/metronome.ppm
+4300 exit

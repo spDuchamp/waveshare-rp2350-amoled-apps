@@ -1,0 +1,5 @@
+1500 shot out/timer-set.ppm
+2000 touch 184 390
+2100 up
+114000 shot out/timer-run.ppm
+114100 exit
